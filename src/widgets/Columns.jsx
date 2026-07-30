@@ -5,7 +5,7 @@ import { useBuilderStore } from '../store/useBuilderStore'
 import * as Widgets from '../widgets'
 
 const widgetComponents = {
-  navbar: Widgets.Navbar, hero: Widgets.Hero, button: Widgets.Button,
+  navbar: Widgets.Navbar, hero: Widgets.Hero, heroCentered: Widgets.HeroCentered, heroSplit: Widgets.HeroSplit, button: Widgets.Button,
   card: Widgets.Card, image: Widgets.ImageWidget, text: Widgets.TextWidget,
   heading: Widgets.Heading, container: Widgets.Container, footer: Widgets.Footer,
   columns: Widgets.Columns, spacer: Widgets.Spacer, divider: Widgets.Divider,
@@ -26,8 +26,6 @@ function ColumnChild({ widget, isSelected, onClick, onRemove }) {
     opacity: isDragging ? 0.5 : 1,
     outline: isSelected ? '2px solid #2563eb' : '2px solid transparent',
     outlineOffset: -2,
-    borderRadius: 4,
-    cursor: 'pointer',
   }
 
   const Comp = widgetComponents[widget.type]
@@ -36,18 +34,14 @@ function ColumnChild({ widget, isSelected, onClick, onRemove }) {
   return (
     <div
       ref={setNodeRef}
+      className="rounded cursor-pointer"
       style={style}
       onClick={(e) => { e.stopPropagation(); onClick(widget.id) }}
     >
-      <div {...attributes} {...listeners} style={{
-        cursor: 'grab', padding: '2px 6px', position: 'absolute', top: -20, left: 0,
-        zIndex: 999, background: '#2563eb', color: '#fff', borderRadius: '4px 4px 0 0',
-        fontSize: '0.65rem', fontWeight: 600, display: isSelected ? 'flex' : 'none',
-        alignItems: 'center', gap: 4, whiteSpace: 'nowrap',
-      }}>
+      <div {...attributes} {...listeners} className="cursor-grab px-1.5 py-0.5 absolute -top-5 left-0 z-[999] bg-blue-600 text-white rounded-t-md text-xs font-semibold items-center gap-1 whitespace-nowrap" style={{ display: isSelected ? 'flex' : 'none' }}>
         <span>⠿</span>
         {widget.type}
-        <span style={{ cursor: 'pointer', marginLeft: 2 }} onClick={(e) => { e.stopPropagation(); onRemove(widget.id) }}>✕</span>
+        <span className="cursor-pointer ml-0.5" onClick={(e) => { e.stopPropagation(); onRemove(widget.id) }}>✕</span>
       </div>
       <Comp {...widget.props} />
     </div>
@@ -66,21 +60,15 @@ function ColumnCell({ colIndex, parentId, children }) {
   return (
     <div
       ref={setNodeRef}
+      className="rounded-lg min-h-15 p-2 flex flex-col gap-1 transition-all duration-150"
       style={{
         background: isOver ? '#dbeafe' : '#f1f5f9',
-        borderRadius: 8,
-        minHeight: 60,
-        padding: 8,
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 4,
         border: isOver ? '2px dashed #2563eb' : '2px dashed transparent',
-        transition: 'all 0.15s',
       }}
       onClick={(e) => e.stopPropagation()}
     >
       {children.length === 0 && (
-        <div style={{ color: '#94a3b8', fontSize: '0.8rem', textAlign: 'center', padding: 16 }}>
+        <div className="text-slate-400 text-xs text-center p-4">
           Drop widgets here
         </div>
       )}
@@ -108,14 +96,12 @@ export default function Columns({ id, columns, gap, bgColor }) {
 
   return (
     <div
+      className="w-full p-4 rounded-lg"
       style={{
         display: 'grid',
         gridTemplateColumns: `repeat(${colCount}, 1fr)`,
         gap: gap || 24,
-        width: '100%',
         background: bgColor || 'transparent',
-        padding: 16,
-        borderRadius: 8,
       }}
     >
       {Array.from({ length: colCount }).map((_, colIndex) => (

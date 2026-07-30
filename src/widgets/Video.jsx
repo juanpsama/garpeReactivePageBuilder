@@ -1,14 +1,10 @@
 export default function Video({ src, width, height }) {
   return (
-    <div style={{ width, maxWidth: '100%' }}>
+    <div className="max-w-full" style={{ width }}>
       <iframe
         src={src}
-        style={{
-          width: '100%',
-          height,
-          border: 'none',
-          borderRadius: 12,
-        }}
+        className="w-full border-none rounded-xl"
+        style={{ height }}
         allowFullScreen
         title="Video"
       />

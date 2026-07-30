@@ -1,3 +1,3 @@
 export default function Spacer({ height }) {
-  return <div style={{ height, width: '100%' }} />
+  return <div style={{ height }} className="w-full" />
 }

@@ -5,14 +5,8 @@ export default function Heading({ content, level, color, align }) {
   const sizes = { h1: '2.5rem', h2: '2rem', h3: '1.5rem', h4: '1.25rem' }
   return (
     <Tag
-      style={{
-        color,
-        textAlign: align,
-        fontSize: sizes[level] || sizes.h2,
-        fontWeight: 700,
-        margin: 0,
-        lineHeight: 1.3,
-      }}
+      className="font-bold m-0 leading-tight"
+      style={{ color, textAlign: align, fontSize: sizes[level] || sizes.h2 }}
     >
       {content}
     </Tag>

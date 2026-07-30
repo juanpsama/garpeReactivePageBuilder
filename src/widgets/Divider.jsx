@@ -1,11 +1,9 @@
 export default function Divider({ color, thickness }) {
   return (
     <hr
+      className="border-none my-4 w-full"
       style={{
-        border: 'none',
         borderTop: `${thickness}px solid ${color}`,
-        margin: '16px 0',
-        width: '100%',
       }}
     />
   )

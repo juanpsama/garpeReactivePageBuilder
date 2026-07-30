@@ -1,18 +1,8 @@
 export default function LogoCloud({ logos }) {
   return (
-    <div
-      style={{
-        display: 'flex',
-        flexWrap: 'wrap',
-        gap: 32,
-        justifyContent: 'center',
-        alignItems: 'center',
-        padding: '48px 24px',
-        opacity: 0.6,
-      }}
-    >
+    <div className="flex flex-wrap gap-8 justify-center items-center py-12 px-6 opacity-60">
       {(logos || []).map((src, i) => (
-        <img key={i} src={src} alt={`Logo ${i + 1}`} style={{ height: 40 }} />
+        <img key={i} src={src} alt={`Logo ${i + 1}`} className="h-10" />
       ))}
     </div>
   )

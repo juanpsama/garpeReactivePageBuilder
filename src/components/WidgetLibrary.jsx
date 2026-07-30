@@ -3,6 +3,8 @@ import { useDraggable } from '@dnd-kit/core'
 const WIDGET_TYPES = [
   { type: 'navbar', label: 'Navbar', icon: '≡' },
   { type: 'hero', label: 'Hero', icon: '★' },
+  { type: 'heroCentered', label: 'Hero Centered', icon: '⊛' },
+  { type: 'heroSplit', label: 'Hero Split', icon: '⊞' },
   { type: 'heading', label: 'Heading', icon: 'H' },
   { type: 'text', label: 'Text', icon: 'T' },
   { type: 'button', label: 'Button', icon: '▢' },
@@ -36,31 +38,10 @@ function DraggableItem({ type, label, icon }) {
       ref={setNodeRef}
       {...listeners}
       {...attributes}
-      style={{
-        opacity: isDragging ? 0.5 : 1,
-        padding: '8px 12px',
-        borderRadius: 8,
-        background: '#f8fafc',
-        border: '1px solid #e2e8f0',
-        cursor: 'grab',
-        display: 'flex',
-        alignItems: 'center',
-        gap: 8,
-        fontSize: '0.875rem',
-        fontWeight: 500,
-        transition: 'all 0.15s',
-        userSelect: 'none',
-      }}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.borderColor = '#2563eb'
-        e.currentTarget.style.background = '#eff6ff'
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.borderColor = '#e2e8f0'
-        e.currentTarget.style.background = '#f8fafc'
-      }}
+      className="px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 cursor-grab flex items-center gap-2 text-sm font-medium transition-all duration-150 select-none hover:border-blue-500 hover:bg-blue-50"
+      style={{ opacity: isDragging ? 0.5 : 1 }}
     >
-      <span style={{ fontSize: '1rem', width: 20, textAlign: 'center' }}>{icon}</span>
+      <span className="text-base w-5 text-center">{icon}</span>
       {label}
     </div>
   )
@@ -68,11 +49,11 @@ function DraggableItem({ type, label, icon }) {
 
 export default function WidgetLibrary() {
   return (
-    <div style={{ padding: 16 }}>
-      <h3 style={{ margin: '0 0 12px', fontSize: '0.875rem', fontWeight: 600, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+    <div className="p-4">
+      <h3 className="m-0 mb-3 text-sm font-semibold text-slate-500 uppercase tracking-wide">
         Widgets
       </h3>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+      <div className="flex flex-col gap-1.5">
         {WIDGET_TYPES.map((w) => (
           <DraggableItem key={w.type} {...w} />
         ))}

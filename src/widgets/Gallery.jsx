@@ -1,11 +1,10 @@
 export default function Gallery({ images, columns, gap, radius }) {
   return (
     <div
+      className="grid w-full"
       style={{
-        display: 'grid',
         gridTemplateColumns: `repeat(${columns || 3}, 1fr)`,
         gap,
-        width: '100%',
       }}
     >
       {(images || []).map((src, i) => (
@@ -13,12 +12,8 @@ export default function Gallery({ images, columns, gap, radius }) {
           key={i}
           src={src}
           alt={`Gallery ${i + 1}`}
-          style={{
-            width: '100%',
-            height: 200,
-            objectFit: 'cover',
-            borderRadius: radius,
-          }}
+          className="w-full h-48 object-cover"
+          style={{ borderRadius: radius }}
         />
       ))}
     </div>

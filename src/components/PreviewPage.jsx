@@ -18,10 +18,6 @@ function PreviewWidget({ widget }) {
   const Comp = widgetComponents[widget.type]
   if (!Comp) return null
 
-  const children = widget.parentId
-    ? null
-    : null
-
   if (widget.type === 'columns' || widget.type === 'flex') {
     return <Comp {...widget.props} id={widget.id} />
   }
@@ -37,7 +33,7 @@ export default function PreviewPage() {
 
   const page = pages[selectedPage]
   if (!page) {
-    return <div style={{ padding: 40, textAlign: 'center', color: '#94a3b8' }}>No page found</div>
+    return <div className="p-10 text-center text-slate-400">No page found</div>
   }
 
   const topLevel = page.widgets.filter((w) => !w.parentId)
@@ -45,42 +41,30 @@ export default function PreviewPage() {
   return (
     <DndContext>
       <div
+        className="min-h-screen relative"
         style={{
           fontFamily: theme.font ? `"${theme.font}", sans-serif` : 'inherit',
           background: theme.background,
-          minHeight: '100vh',
-          position: 'relative',
         }}
       >
-        <div
-          style={{
-            position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100,
-            background: '#1e293b', color: '#fff', padding: '8px 16px',
-            display: 'flex', alignItems: 'center', gap: 12,
-            fontSize: '0.875rem',
-          }}
-        >
-          <span style={{ fontWeight: 600 }}>Preview</span>
-          <span style={{ opacity: 0.6 }}>—</span>
-          <span style={{ opacity: 0.7 }}>{page.name}</span>
-          <div style={{ flex: 1 }} />
+        <div className="fixed top-0 left-0 right-0 z-50 bg-slate-800 text-white px-4 py-2 flex items-center gap-3 text-sm">
+          <span className="font-semibold">Preview</span>
+          <span className="opacity-60">—</span>
+          <span className="opacity-70">{page.name}</span>
+          <div className="flex-1" />
           <button
             onClick={() => navigate('/')}
-            style={{
-              background: '#475569', color: '#fff', border: 'none',
-              padding: '6px 14px', borderRadius: 6, cursor: 'pointer',
-              fontWeight: 500, fontSize: '0.8rem',
-            }}
+            className="bg-slate-600 text-white border-none px-3.5 py-1.5 rounded-md cursor-pointer font-medium text-xs"
           >
             Back to Editor
           </button>
         </div>
-        <div style={{ padding: '44px 160px 48px' }}>
+        <div className="pt-11 px-40 pb-12">
           {topLevel.map((w) => (
             <PreviewWidget key={w.id} widget={w} />
           ))}
           {topLevel.length === 0 && (
-            <div style={{ padding: 60, textAlign: 'center', color: '#94a3b8' }}>
+            <div className="p-15 text-center text-slate-400">
               No widgets on this page
             </div>
           )}

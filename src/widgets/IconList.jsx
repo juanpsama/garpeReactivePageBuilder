@@ -1,18 +1,12 @@
 export default function IconList({ items, color }) {
   return (
-    <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+    <ul className="list-none p-0 m-0">
       {(items || []).map((item, i) => (
         <li
           key={i}
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 12,
-            padding: '8px 0',
-            fontSize: '1rem',
-          }}
+          className="flex items-center gap-3 py-2 text-base"
         >
-          <span style={{ color, fontWeight: 700, fontSize: '1.25rem' }}>{item.icon}</span>
+          <span className="font-bold text-xl" style={{ color }}>{item.icon}</span>
           {item.text}
         </li>
       ))}

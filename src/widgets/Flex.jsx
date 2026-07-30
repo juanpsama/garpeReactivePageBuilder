@@ -3,7 +3,9 @@ import { SortableContext, verticalListSortingStrategy, useSortable } from '@dnd-
 import { CSS } from '@dnd-kit/utilities'
 import { useBuilderStore } from '../store/useBuilderStore'
 import Navbar from './Navbar'
-import Hero from './Hero'
+import Hero from './Hero/HeroVariant1'
+import HeroCentered from './Hero/HeroCentered'
+import HeroSplit from './Hero/HeroSplit'
 import Button from './Button'
 import Card from './Card'
 import ImageWidget from './Image'
@@ -25,7 +27,7 @@ import Video from './Video'
 import IconList from './IconList'
 
 const widgetComponents = {
-  navbar: Navbar, hero: Hero, button: Button, card: Card, image: ImageWidget,
+  navbar: Navbar, hero: Hero, heroCentered: HeroCentered, heroSplit: HeroSplit, button: Button, card: Card, image: ImageWidget,
   text: TextWidget, heading: Heading, container: Container, footer: Footer,
   columns: Columns, spacer: Spacer, divider: Divider, gallery: Gallery,
   testimonials: Testimonials, pricing: Pricing, features: Features,
@@ -44,8 +46,6 @@ function FlexChild({ widget, isSelected, onClick, onRemove }) {
     opacity: isDragging ? 0.5 : 1,
     outline: isSelected ? '2px solid #2563eb' : '2px solid transparent',
     outlineOffset: -2,
-    borderRadius: 4,
-    cursor: 'pointer',
   }
 
   const Comp = widgetComponents[widget.type]
@@ -54,18 +54,14 @@ function FlexChild({ widget, isSelected, onClick, onRemove }) {
   return (
     <div
       ref={setNodeRef}
+      className="rounded cursor-pointer"
       style={style}
       onClick={(e) => { e.stopPropagation(); onClick(widget.id) }}
     >
-      <div {...attributes} {...listeners} style={{
-        cursor: 'grab', padding: '2px 6px', position: 'absolute', top: -20, left: 0,
-        zIndex: 999, background: '#2563eb', color: '#fff', borderRadius: '4px 4px 0 0',
-        fontSize: '0.65rem', fontWeight: 600, display: isSelected ? 'flex' : 'none',
-        alignItems: 'center', gap: 4, whiteSpace: 'nowrap',
-      }}>
+      <div {...attributes} {...listeners} className="cursor-grab px-1.5 py-0.5 absolute -top-5 left-0 z-[999] bg-blue-600 text-white rounded-t-md text-xs font-semibold items-center gap-1 whitespace-nowrap" style={{ display: isSelected ? 'flex' : 'none' }}>
         <span>⠿</span>
         {widget.type}
-        <span style={{ cursor: 'pointer', marginLeft: 2 }} onClick={(e) => { e.stopPropagation(); onRemove(widget.id) }}>✕</span>
+        <span className="cursor-pointer ml-0.5" onClick={(e) => { e.stopPropagation(); onRemove(widget.id) }}>✕</span>
       </div>
       <Comp {...widget.props} />
     </div>
@@ -87,6 +83,7 @@ export default function Flex({ id, direction, wrap, justify, align, gap, padding
 
   return (
     <div
+      className="rounded-lg transition-all duration-150"
       style={{
         display: 'flex',
         flexDirection: direction || 'row',
@@ -96,9 +93,7 @@ export default function Flex({ id, direction, wrap, justify, align, gap, padding
         gap: gap || 16,
         padding: padding || 16,
         background: bgColor || 'transparent',
-        borderRadius: 8,
         minHeight: children.length === 0 ? 80 : 'auto',
-        transition: 'all 0.15s',
         outline: isOver ? '2px dashed #2563eb' : '2px solid transparent',
         outlineOffset: -1,
       }}
@@ -106,16 +101,13 @@ export default function Flex({ id, direction, wrap, justify, align, gap, padding
       {children.length === 0 && (
         <div
           ref={setNodeRef}
-          style={{
-            color: '#94a3b8', fontSize: '0.8rem', textAlign: 'center',
-            padding: 24, width: '100%', alignSelf: 'center',
-          }}
+          className="text-slate-400 text-xs text-center p-6 w-full self-center"
         >
           Drop widgets here
         </div>
       )}
       {children.length > 0 && (
-        <div ref={setNodeRef} style={{ display: 'contents' }}>
+        <div ref={setNodeRef} className="contents">
           <SortableContext items={children.map((w) => w.id)} strategy={verticalListSortingStrategy}>
             {children.map((child) => (
               <FlexChild

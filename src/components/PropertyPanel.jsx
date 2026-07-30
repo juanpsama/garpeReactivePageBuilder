@@ -1,6 +1,8 @@
 import { useBuilderStore } from '../store/useBuilderStore'
 import { useState } from 'react'
 
+const inputClass = "w-full px-2.5 py-2 rounded-md border border-slate-200 text-sm"
+
 const fieldEditors = {
   text: TextEditor,
   color: ColorEditor,
@@ -19,25 +21,25 @@ function TextEditor({ value, onChange }) {
       type="text"
       value={value || ''}
       onChange={(e) => onChange(e.target.value)}
-      style={inputStyle}
+      className={inputClass}
     />
   )
 }
 
 function ColorEditor({ value, onChange }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+    <div className="flex items-center gap-2">
       <input
         type="color"
         value={value || '#000000'}
         onChange={(e) => onChange(e.target.value)}
-        style={{ width: 36, height: 36, borderRadius: 6, border: '1px solid #e2e8f0', cursor: 'pointer', padding: 0 }}
+        className="w-9 h-9 rounded-md border border-slate-200 cursor-pointer p-0"
       />
       <input
         type="text"
         value={value || ''}
         onChange={(e) => onChange(e.target.value)}
-        style={{ ...inputStyle, flex: 1 }}
+        className={`${inputClass} flex-1`}
       />
     </div>
   )
@@ -52,7 +54,7 @@ function NumberEditor({ value, onChange, min, max, step }) {
       min={min}
       max={max}
       step={step}
-      style={inputStyle}
+      className={inputClass}
     />
   )
 }
@@ -62,7 +64,7 @@ function SelectEditor({ value, onChange, options }) {
     <select
       value={value || ''}
       onChange={(e) => onChange(e.target.value)}
-      style={inputStyle}
+      className={inputClass}
     >
       {(options || []).map((opt) => (
         <option key={opt.value} value={opt.value}>
@@ -80,19 +82,15 @@ function AlignEditor({ value, onChange }) {
     { value: 'right', label: '⫸' },
   ]
   return (
-    <div style={{ display: 'flex', gap: 4 }}>
+    <div className="flex gap-1">
       {aligns.map((a) => (
         <button
           key={a.value}
           onClick={() => onChange(a.value)}
+          className="flex-1 px-2 py-1.5 rounded-md cursor-pointer text-base"
           style={{
-            flex: 1,
-            padding: '6px 8px',
             border: `1px solid ${value === a.value ? '#2563eb' : '#e2e8f0'}`,
             background: value === a.value ? '#eff6ff' : '#fff',
-            borderRadius: 6,
-            cursor: 'pointer',
-            fontSize: '1rem',
           }}
         >
           {a.label}
@@ -104,12 +102,12 @@ function AlignEditor({ value, onChange }) {
 
 function BooleanEditor({ value, onChange }) {
   return (
-    <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', fontSize: '0.875rem' }}>
+    <label className="flex items-center gap-2 cursor-pointer text-sm">
       <input
         type="checkbox"
         checked={!!value}
         onChange={(e) => onChange(e.target.checked)}
-        style={{ width: 16, height: 16, cursor: 'pointer' }}
+        className="w-4 h-4 cursor-pointer"
       />
       Enabled
     </label>
@@ -119,19 +117,15 @@ function BooleanEditor({ value, onChange }) {
 function HeadingLevelEditor({ value, onChange }) {
   const levels = ['h1', 'h2', 'h3', 'h4']
   return (
-    <div style={{ display: 'flex', gap: 4 }}>
+    <div className="flex gap-1">
       {levels.map((l) => (
         <button
           key={l}
           onClick={() => onChange(l)}
+          className="flex-1 px-2 py-1.5 rounded-md cursor-pointer font-semibold"
           style={{
-            flex: 1,
-            padding: '6px 8px',
             border: `1px solid ${value === l ? '#2563eb' : '#e2e8f0'}`,
             background: value === l ? '#eff6ff' : '#fff',
-            borderRadius: 6,
-            cursor: 'pointer',
-            fontWeight: 600,
             fontSize: { h1: '1rem', h2: '0.9rem', h3: '0.8rem', h4: '0.75rem' }[l],
           }}
         >
@@ -145,9 +139,9 @@ function HeadingLevelEditor({ value, onChange }) {
 function TextArrayEditor({ value, onChange }) {
   const [items, setItems] = useState(value || [])
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+    <div className="flex flex-col gap-1">
       {(items || []).map((item, i) => (
-        <div key={i} style={{ display: 'flex', gap: 4 }}>
+        <div key={i} className="flex gap-1">
           <input
             type="text"
             value={item}
@@ -157,7 +151,7 @@ function TextArrayEditor({ value, onChange }) {
               setItems(next)
               onChange(next)
             }}
-            style={{ ...inputStyle, flex: 1 }}
+            className={`${inputClass} flex-1`}
           />
           <button
             onClick={() => {
@@ -165,7 +159,7 @@ function TextArrayEditor({ value, onChange }) {
               setItems(next)
               onChange(next)
             }}
-            style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#ef4444', padding: '0 4px' }}
+            className="bg-transparent border-none cursor-pointer text-red-500 px-1"
           >
             ✕
           </button>
@@ -177,15 +171,7 @@ function TextArrayEditor({ value, onChange }) {
           setItems(next)
           onChange(next)
         }}
-        style={{
-          padding: '4px 8px',
-          fontSize: '0.8rem',
-          border: '1px dashed #94a3b8',
-          borderRadius: 6,
-          background: 'none',
-          cursor: 'pointer',
-          color: '#64748b',
-        }}
+        className="px-2 py-1 text-xs border border-dashed border-slate-400 rounded-md bg-transparent cursor-pointer text-slate-500"
       >
         + Add
       </button>
@@ -196,19 +182,14 @@ function TextArrayEditor({ value, onChange }) {
 function ObjectArrayEditor({ value, onChange, fields }) {
   const [items, setItems] = useState(value || [])
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+    <div className="flex flex-col gap-2">
       {(items || []).map((item, i) => (
         <div
           key={i}
-          style={{
-            border: '1px solid #e2e8f0',
-            borderRadius: 8,
-            padding: 12,
-            background: '#f8fafc',
-          }}
+          className="border border-slate-200 rounded-lg p-3 bg-slate-50"
         >
-          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
-            <strong style={{ fontSize: '0.8rem', textTransform: 'capitalize' }}>
+          <div className="flex justify-between mb-2">
+            <strong className="text-xs capitalize">
               Item {i + 1}
             </strong>
             <button
@@ -217,7 +198,7 @@ function ObjectArrayEditor({ value, onChange, fields }) {
                 setItems(next)
                 onChange(next)
               }}
-              style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#ef4444' }}
+              className="bg-transparent border-none cursor-pointer text-red-500"
             >
               ✕
             </button>
@@ -245,15 +226,7 @@ function ObjectArrayEditor({ value, onChange, fields }) {
           setItems(next)
           onChange(next)
         }}
-        style={{
-          padding: '6px 12px',
-          fontSize: '0.85rem',
-          border: '1px dashed #94a3b8',
-          borderRadius: 8,
-          background: 'none',
-          cursor: 'pointer',
-          color: '#64748b',
-        }}
+        className="px-3 py-1.5 text-sm border border-dashed border-slate-400 rounded-lg bg-transparent cursor-pointer text-slate-500"
       >
         + Add Item
       </button>
@@ -265,31 +238,11 @@ function FieldRow({ label, type, value, onChange, options }) {
   const Editor = fieldEditors[type]
   if (!Editor) return null
   return (
-    <div style={{ marginBottom: 8 }}>
-      <label style={labelStyle}>{label}</label>
+    <div className="mb-2">
+      <label className="block text-xs font-medium text-slate-600 mb-1 capitalize">{label}</label>
       <Editor value={value} onChange={onChange} options={options} />
     </div>
   )
-}
-
-const inputStyle = {
-  width: '100%',
-  padding: '8px 10px',
-  borderRadius: 6,
-  border: '1px solid #e2e8f0',
-  fontSize: '0.85rem',
-  fontFamily: 'inherit',
-  boxSizing: 'border-box',
-  background: '#fff',
-}
-
-const labelStyle = {
-  display: 'block',
-  fontSize: '0.8rem',
-  fontWeight: 500,
-  color: '#475569',
-  marginBottom: 4,
-  textTransform: 'capitalize',
 }
 
 const WIDGET_FIELDS = {
@@ -316,6 +269,14 @@ const WIDGET_FIELDS = {
         { key: 'radius', label: 'Radius', type: 'number' },
       ],
     },
+  ],
+  heroCentered: [
+    { key: 'title', label: 'Title', type: 'text' },
+    { key: 'subtitle', label: 'Subtitle', type: 'text' },
+  ],
+  heroSplit: [
+    { key: 'title', label: 'Title', type: 'text' },
+    { key: 'subtitle', label: 'Subtitle', type: 'text' },
   ],
   button: [
     { key: 'text', label: 'Text', type: 'text' },
@@ -480,7 +441,7 @@ export default function PropertyPanel() {
 
   if (!widget) {
     return (
-      <div style={{ width: 300, borderLeft: '1px solid #e2e8f0', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#94a3b8', fontSize: '0.9rem' }}>
+      <div className="w-[300px] border-l border-slate-200 bg-white flex items-center justify-center text-slate-400 text-sm">
         Select a widget to edit
       </div>
     )
@@ -489,13 +450,13 @@ export default function PropertyPanel() {
   const fields = WIDGET_FIELDS[widget.type] || []
 
   return (
-    <div style={{ width: 300, borderLeft: '1px solid #e2e8f0', background: '#fff', overflow: 'auto' }}>
-      <div style={{ padding: 16, borderBottom: '1px solid #e2e8f0' }}>
-        <h3 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 600, textTransform: 'capitalize' }}>
+    <div className="w-[300px] border-l border-slate-200 bg-white overflow-auto">
+      <div className="p-4 border-b border-slate-200">
+        <h3 className="m-0 text-sm font-semibold capitalize">
           {widget.type} Properties
         </h3>
       </div>
-      <div style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 4 }}>
+      <div className="p-4 flex flex-col gap-1">
         {fields.map((field) => (
           <FieldRow
             key={field.key}

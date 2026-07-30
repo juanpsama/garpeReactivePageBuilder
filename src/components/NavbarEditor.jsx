@@ -64,25 +64,14 @@ export default function NavbarEditor({ onExport }) {
   })
 
   return (
-    <div
-      style={{
-        height: 52,
-        borderBottom: '1px solid #e2e8f0',
-        background: '#fff',
-        display: 'flex',
-        alignItems: 'center',
-        padding: '0 16px',
-        gap: 16,
-        flexShrink: 0,
-      }}
-    >
-      <span style={{ fontWeight: 700, fontSize: '1rem', color: '#1e293b', marginRight: 8 }}>
+    <div className="h-[52px] border-b border-slate-200 bg-white flex items-center px-4 gap-4 shrink-0">
+      <span className="font-bold text-base text-slate-800 mr-2">
         Page Builder
       </span>
 
-      <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
+      <div className="flex gap-1 items-center">
         {pages.map((page, i) => (
-          <div key={page.id} style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+          <div key={page.id} className="flex items-center gap-1">
             <button
               onClick={() => selectPage(i)}
               style={{
@@ -95,14 +84,7 @@ export default function NavbarEditor({ onExport }) {
             {pages.length > 1 && (
               <button
                 onClick={() => removePage(i)}
-                style={{
-                  background: 'none',
-                  border: 'none',
-                  cursor: 'pointer',
-                  color: '#94a3b8',
-                  fontSize: '0.75rem',
-                  padding: 2,
-                }}
+                className="bg-transparent border-none cursor-pointer text-slate-400 text-xs p-0.5"
               >
                 ✕
               </button>
@@ -121,9 +103,9 @@ export default function NavbarEditor({ onExport }) {
         </button>
       </div>
 
-      <div style={{ flex: 1 }} />
+      <div className="flex-1" />
 
-      <div style={{ display: 'flex', gap: 4 }}>
+      <div className="flex gap-1">
         <button
           onClick={() => setResponsiveMode('desktop')}
           style={btnStyle(responsiveMode === 'desktop')}
@@ -170,7 +152,7 @@ export default function NavbarEditor({ onExport }) {
         Full Preview
       </button>
 
-      <div style={{ position: 'relative' }}>
+      <div className="relative">
         <button
           onClick={() => setImportMenuOpen(!importMenuOpen)}
           style={btnStyle(false)}
@@ -179,24 +161,13 @@ export default function NavbarEditor({ onExport }) {
         </button>
         {importMenuOpen && (
           <div
-            style={{
-              position: 'absolute',
-              top: '100%',
-              right: 0,
-              background: '#fff',
-              border: '1px solid #e2e8f0',
-              borderRadius: 8,
-              boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
-              zIndex: 100,
-              minWidth: 180,
-              overflow: 'hidden',
-            }}
+            className="absolute top-full right-0 bg-white border border-slate-200 rounded-lg shadow-lg z-50 min-w-[180px] overflow-hidden"
             onMouseLeave={() => setImportMenuOpen(false)}
           >
             <MenuItem label="Save JSON" onClick={() => { handleSave(); setImportMenuOpen(false) }} />
             <MenuItem label="Load JSON" onClick={() => { handleLoad(); setImportMenuOpen(false) }} />
             <MenuItem label="Export Project" onClick={() => { onExport(); setImportMenuOpen(false) }} />
-            <div style={{ borderTop: '1px solid #e2e8f0' }} />
+            <div className="border-t border-slate-200" />
             <MenuItem label="Reset" onClick={() => { reset(); setImportMenuOpen(false) }} />
           </div>
         )}
@@ -209,20 +180,7 @@ function MenuItem({ label, onClick }) {
   return (
     <button
       onClick={onClick}
-      style={{
-        display: 'block',
-        width: '100%',
-        padding: '10px 16px',
-        border: 'none',
-        background: 'none',
-        textAlign: 'left',
-        cursor: 'pointer',
-        fontSize: '0.85rem',
-        color: '#1e293b',
-        transition: 'background 0.1s',
-      }}
-      onMouseEnter={(e) => (e.currentTarget.style.background = '#f1f5f9')}
-      onMouseLeave={(e) => (e.currentTarget.style.background = 'none')}
+      className="block w-full px-4 py-2.5 border-none bg-transparent text-left cursor-pointer text-sm text-slate-800 hover:bg-slate-100"
     >
       {label}
     </button>

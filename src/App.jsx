@@ -24,17 +24,7 @@ function DragOverlayContent({ type }) {
     faq: '? FAQ', logoCloud: '◎ Logos', video: '▶ Video', iconList: '✓ List',
   }
   return (
-    <div
-      style={{
-        padding: '8px 16px',
-        background: '#2563eb',
-        color: '#fff',
-        borderRadius: 8,
-        fontSize: '0.9rem',
-        fontWeight: 600,
-        boxShadow: '0 4px 12px rgba(37,99,235,0.3)',
-      }}
-    >
+    <div className="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-semibold shadow-lg shadow-blue-500/30">
       {typeLabels[type] || type}
     </div>
   )
@@ -136,9 +126,9 @@ export default function App() {
       onDragEnd={handleDragEnd}
       onDragCancel={handleDragCancel}
     >
-      <div style={{ display: 'flex', flexDirection: 'column', height: '100vh', overflow: 'hidden' }}>
+      <div className="flex flex-col h-screen overflow-hidden">
         <NavbarEditor onExport={handleExport} />
-        <div style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
+        <div className="flex flex-1 overflow-hidden">
           <Sidebar />
           <Canvas />
           <PropertyPanel />

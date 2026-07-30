@@ -6,33 +6,25 @@ const FONTS = [
   'Raleway', 'Nunito', 'Ubuntu', 'PT Sans',
 ]
 
+const inputClass = "w-full px-2.5 py-2 rounded-md border border-slate-200 text-sm"
+
 export default function ThemeEditor() {
   const theme = useBuilderStore((s) => s.theme)
   const setTheme = useBuilderStore((s) => s.setTheme)
 
-  const inputStyle = {
-    width: '100%',
-    padding: '8px 10px',
-    borderRadius: 6,
-    border: '1px solid #e2e8f0',
-    fontSize: '0.85rem',
-    fontFamily: 'inherit',
-    boxSizing: 'border-box',
-  }
-
   return (
-    <div style={{ padding: 16 }}>
-      <h3 style={{ margin: '0 0 16px', fontSize: '0.875rem', fontWeight: 600, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+    <div className="p-4">
+      <h3 className="m-0 mb-4 text-sm font-semibold text-slate-500 uppercase tracking-wide">
         Theme
       </h3>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <div className="flex flex-col gap-3">
         <div>
-          <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 500, color: '#475569', marginBottom: 4 }}>Font</label>
+          <label className="block text-xs font-medium text-slate-600 mb-1">Font</label>
           <select
             value={theme.font || 'Inter'}
             onChange={(e) => setTheme({ font: e.target.value })}
-            style={inputStyle}
+            className={inputClass}
           >
             {FONTS.map((f) => (
               <option key={f} value={f}>{f}</option>
@@ -46,22 +38,22 @@ export default function ThemeEditor() {
         <ColorField label="Text" value={theme.text} onChange={(v) => setTheme({ text: v })} />
 
         <div>
-          <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 500, color: '#475569', marginBottom: 4 }}>Border Radius</label>
+          <label className="block text-xs font-medium text-slate-600 mb-1">Border Radius</label>
           <input
             type="number"
             value={theme.radius ?? 12}
             onChange={(e) => setTheme({ radius: Number(e.target.value) })}
-            style={inputStyle}
+            className={inputClass}
           />
         </div>
 
         <div>
-          <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 500, color: '#475569', marginBottom: 4 }}>Spacing</label>
+          <label className="block text-xs font-medium text-slate-600 mb-1">Spacing</label>
           <input
             type="number"
             value={theme.spacing ?? 16}
             onChange={(e) => setTheme({ spacing: Number(e.target.value) })}
-            style={inputStyle}
+            className={inputClass}
           />
         </div>
       </div>
@@ -72,19 +64,19 @@ export default function ThemeEditor() {
 function ColorField({ label, value, onChange }) {
   return (
     <div>
-      <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 500, color: '#475569', marginBottom: 4 }}>{label}</label>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+      <label className="block text-xs font-medium text-slate-600 mb-1">{label}</label>
+      <div className="flex items-center gap-2">
         <input
           type="color"
           value={value || '#000000'}
           onChange={(e) => onChange(e.target.value)}
-          style={{ width: 36, height: 36, borderRadius: 6, border: '1px solid #e2e8f0', cursor: 'pointer', padding: 0 }}
+          className="w-9 h-9 rounded-md border border-slate-200 cursor-pointer p-0"
         />
         <input
           type="text"
           value={value || ''}
           onChange={(e) => onChange(e.target.value)}
-          style={{ ...inputStyle, flex: 1 }}
+          className={`${inputClass} flex-1`}
         />
       </div>
     </div>

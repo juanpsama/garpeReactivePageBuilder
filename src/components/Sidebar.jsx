@@ -6,53 +6,32 @@ export default function Sidebar() {
   const [tab, setTab] = useState('widgets')
 
   return (
-    <div
-      style={{
-        width: 280,
-        borderRight: '1px solid #e2e8f0',
-        background: '#fff',
-        display: 'flex',
-        flexDirection: 'column',
-        overflow: 'hidden',
-      }}
-    >
-      <div style={{ display: 'flex', borderBottom: '1px solid #e2e8f0' }}>
+    <div className="w-[280px] border-r border-slate-200 bg-white flex flex-col overflow-hidden">
+      <div className="flex border-b border-slate-200">
         <button
           onClick={() => setTab('widgets')}
+          className="flex-1 px-2 py-3 border-none font-semibold text-sm cursor-pointer transition-all duration-150"
           style={{
-            flex: 1,
-            padding: '12px 8px',
-            border: 'none',
             background: tab === 'widgets' ? '#eff6ff' : '#fff',
             color: tab === 'widgets' ? '#2563eb' : '#64748b',
-            fontWeight: 600,
-            fontSize: '0.85rem',
-            cursor: 'pointer',
             borderBottom: tab === 'widgets' ? '2px solid #2563eb' : '2px solid transparent',
-            transition: 'all 0.15s',
           }}
         >
           Widgets
         </button>
         <button
           onClick={() => setTab('theme')}
+          className="flex-1 px-2 py-3 border-none font-semibold text-sm cursor-pointer transition-all duration-150"
           style={{
-            flex: 1,
-            padding: '12px 8px',
-            border: 'none',
             background: tab === 'theme' ? '#eff6ff' : '#fff',
             color: tab === 'theme' ? '#2563eb' : '#64748b',
-            fontWeight: 600,
-            fontSize: '0.85rem',
-            cursor: 'pointer',
             borderBottom: tab === 'theme' ? '2px solid #2563eb' : '2px solid transparent',
-            transition: 'all 0.15s',
           }}
         >
           Theme
         </button>
       </div>
-      <div style={{ flex: 1, overflow: 'auto' }}>
+      <div className="flex-1 overflow-auto">
         {tab === 'widgets' ? <WidgetLibrary /> : <ThemeEditor />}
       </div>
     </div>

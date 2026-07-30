@@ -40,12 +40,8 @@ function SortableWidget({ widget, isSelected, onClick, onRemove, onDuplicate }) 
     transform: CSS.Transform.toString(transform),
     transition,
     opacity: isDragging ? 0.5 : 1,
-    position: 'relative',
     outline: isSelected ? '2px solid #2563eb' : '2px solid transparent',
     outlineOffset: -2,
-    borderRadius: 4,
-    cursor: 'pointer',
-    minHeight: 20,
   }
 
   const Comp = widgetComponents[widget.type]
@@ -54,22 +50,18 @@ function SortableWidget({ widget, isSelected, onClick, onRemove, onDuplicate }) 
   return (
     <div
       ref={setNodeRef}
+      className="relative rounded cursor-pointer min-h-[20px]"
       style={style}
       onClick={(e) => {
         e.stopPropagation()
         onClick(widget.id)
       }}
     >
-      <div {...attributes} {...listeners} style={{
-        cursor: 'grab', padding: 4, position: 'absolute', top: -24, left: 0,
-        zIndex: 999, background: '#2563eb', color: '#fff', borderRadius: '4px 4px 0 0',
-        fontSize: '0.7rem', fontWeight: 600, display: isSelected ? 'flex' : 'none',
-        alignItems: 'center', gap: 6, whiteSpace: 'nowrap',
-      }}>
+      <div {...attributes} {...listeners} className="cursor-grab p-1 absolute -top-6 left-0 z-[999] bg-blue-600 text-white rounded-t-md text-xs font-semibold items-center gap-1.5 whitespace-nowrap" style={{ display: isSelected ? 'flex' : 'none' }}>
         <span>⠿</span>
         {widget.type}
-        <span style={{ cursor: 'pointer', marginLeft: 4 }} onClick={(e) => { e.stopPropagation(); onDuplicate(widget.id) }}>⧉</span>
-        <span style={{ cursor: 'pointer', marginLeft: 2 }} onClick={(e) => { e.stopPropagation(); onRemove(widget.id) }}>✕</span>
+        <span className="cursor-pointer ml-1" onClick={(e) => { e.stopPropagation(); onDuplicate(widget.id) }}>⧉</span>
+        <span className="cursor-pointer ml-0.5" onClick={(e) => { e.stopPropagation(); onRemove(widget.id) }}>✕</span>
       </div>
       <Comp {...widget.props} id={widget.id} />
     </div>
@@ -90,7 +82,7 @@ export default function Canvas() {
 
   if (!selectedPage) {
     return (
-      <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#94a3b8' }}>
+      <div className="flex-1 flex items-center justify-center text-slate-400">
         Add a page to get started
       </div>
     )
@@ -103,26 +95,20 @@ export default function Canvas() {
 
   return (
     <div
-      style={{
-        flex: 1,
-        overflow: 'auto',
-        background: '#f1f5f9',
-        display: 'flex',
-        justifyContent: 'center',
-        padding: previewMode ? '24px 0' : 0,
-      }}
+      className="flex-1 overflow-auto bg-slate-100 flex justify-center"
+      style={{ padding: previewMode ? '24px 0' : 0 }}
     >
       <div
+        className="min-h-full"
         style={{
           width: canvasWidth,
-          minHeight: '100%',
           background: theme.background,
           fontFamily: theme.font ? `"${theme.font}", sans-serif` : 'inherit',
           transition: 'width 0.3s',
           boxShadow: previewMode ? '0 0 20px rgba(0,0,0,0.1)' : 'none',
         }}
       >
-        <div ref={setNodeRef} style={{ minHeight: 400, padding: previewMode ? 0 : '48px 48px 8px' }}>
+        <div ref={setNodeRef} className="min-h-[400px]" style={{ padding: previewMode ? 0 : '48px 48px 8px' }}>
           <SortableContext
             items={topLevelWidgets.map((w) => w.id)}
             strategy={verticalListSortingStrategy}
@@ -139,18 +125,7 @@ export default function Canvas() {
             ))}
           </SortableContext>
           {topLevelWidgets.length === 0 && (
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                height: 200,
-                color: '#94a3b8',
-                border: '2px dashed #cbd5e1',
-                borderRadius: 8,
-                margin: 8,
-              }}
-            >
+            <div className="flex items-center justify-center h-[200px] text-slate-400 border-2 border-dashed border-slate-300 rounded-lg m-2">
               Drag widgets here
             </div>
           )}
