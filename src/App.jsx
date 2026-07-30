@@ -16,7 +16,7 @@ import { exportZip } from './generators/zipExporter'
 
 function DragOverlayContent({ type }) {
   const typeLabels = {
-    navbar: '≡ Navbar', hero: '★ Hero', heading: 'H Heading', text: 'T Text',
+    navbar: '≡ Navbar', hero: '★ Hero', heroCentered: '⊛ Hero Centered', heroSplit: '⊞ Hero Split', heading: 'H Heading', text: 'T Text',
     button: '▢ Button', card: '▦ Card', image: '🖼 Image', gallery: '⊞ Gallery',
     container: '▭ Container',     columns: '∥ Columns', flex: '⊞ Flex', footer: '⎵ Footer',
     spacer: '↕ Spacer', divider: '— Divider', testimonials: '💬 Testimonials',

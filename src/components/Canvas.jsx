@@ -7,6 +7,8 @@ import * as Widgets from '../widgets'
 const widgetComponents = {
   navbar: Widgets.Navbar,
   hero: Widgets.Hero,
+  heroCentered: Widgets.HeroCentered,
+  heroSplit: Widgets.HeroSplit,
   button: Widgets.Button,
   card: Widgets.Card,
   image: Widgets.ImageWidget,

@@ -4,7 +4,7 @@ import { useBuilderStore } from '../store/useBuilderStore'
 import * as Widgets from '../widgets'
 
 const widgetComponents = {
-  navbar: Widgets.Navbar, hero: Widgets.Hero, button: Widgets.Button,
+  navbar: Widgets.Navbar, hero: Widgets.Hero, heroCentered: Widgets.HeroCentered, heroSplit: Widgets.HeroSplit, button: Widgets.Button,
   card: Widgets.Card, image: Widgets.ImageWidget, text: Widgets.TextWidget,
   heading: Widgets.Heading, container: Widgets.Container, footer: Widgets.Footer,
   columns: Widgets.Columns, flex: Widgets.Flex,
