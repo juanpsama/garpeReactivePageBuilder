@@ -1,5 +1,7 @@
 export { default as Navbar } from './Navbar'
-export { default as Hero } from './Hero'
+export { default as Hero } from './Hero/HeroVariant1'
+export { default as HeroCentered } from './Hero/HeroCentered'
+export { default as HeroSplit } from './Hero/HeroSplit'
 export { default as Button } from './Button'
 export { default as Card } from './Card'
 export { default as ImageWidget } from './Image'
